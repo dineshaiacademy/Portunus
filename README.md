@@ -1,12 +1,18 @@
 <div align="center">
 
-<img src="assets/portunus-logo.svg" alt="Portunus" width="420"/>
+<img src="assets/portunus-logo.svg" alt="Portunus" width="720"/>
 
 <br/>
 
 # Portunus
 
-**The Universal MCP Gateway & AI Tool Platform**
+**Universal MCP Gateway & AI Tool Platform**
+
+An open-source initiative by **[Dinesh AI Academy](https://dineshaiacademy.com)**.
+
+*Connect. Govern. Scale.*
+
+[![Dinesh AI Academy](https://img.shields.io/badge/Dinesh%20AI%20Academy-Skills%20Today.%20Lead%20Tomorrow.-101827?style=flat-square)](https://dineshaiacademy.com)
 
 *Host any MCP server. Register any REST API. Deploy anywhere.*
 
@@ -39,9 +45,11 @@ Portunus   →  The Platform   (host, connect, control, deploy anywhere)
 
 ---
 
-## ✨ What is Portunus?
+## Project overview
 
-Portunus is an **open-source, production-grade platform** for hosting, managing, and securing [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers and AI tool endpoints — deployable anywhere from a developer laptop to a hyperscale cloud.
+> **Development status:** Foundation / pre-release. The capabilities, deployment examples and commercial offerings below describe the project vision and roadmap; availability is not yet verified.
+
+Portunus is an **open-source platform designed for production-grade AI infrastructure** for hosting, managing, and securing [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers and AI tool endpoints — deployable anywhere from a developer laptop to a hyperscale cloud.
 
 It solves the core operational problem of the AI-native era: **how do you safely, reliably, and auditably expose tools and data to AI agents at scale?**
 
@@ -439,7 +447,9 @@ You may obtain a copy of the License at
 
 ## 🙏 Acknowledgements
 
-Built with ❤️ by [Dinesh AI Academy](https://dineshaiacademy.com) and the open-source community.
+An open-source engineering initiative by [Dinesh AI Academy](https://dineshaiacademy.com), welcoming contributions from the global developer community.
+
+**Skills Today. Lead Tomorrow.**
 
 **Portunus** draws its name from the Roman god of ports and passages — the guardian who holds the key to every gate. The sub-brands honour India's guardian traditions: **Pratihar** (the gatekeeper) and **Chitragupta** (the divine record-keeper).
 
