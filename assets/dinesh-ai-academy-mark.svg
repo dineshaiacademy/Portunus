@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 88 88" role="img" aria-labelledby="title desc">
+<title id="title">Dinesh AI Academy</title>
+<desc id="desc">DA academy monogram, adapted from the academy website navigation mark.</desc>
+<!-- Typography is outlined from Poppins and Inter for consistent rendering without external fonts. -->
+<g transform="translate(0 0) scale(2.0)"><circle cx="22" cy="22" r="20.5" fill="#0A1730" stroke="#F59E0B" stroke-width="1.4"/><g aria-label="D"><path fill="#FFFFFF" d="M21.596 22.432Q21.596 24.112 20.868 25.368Q20.14 26.624 18.804 27.312Q17.468 28 15.708 28H11.804V16.832H15.708Q17.468 16.832 18.804 17.52Q20.14 18.208 20.868 19.48Q21.596 20.752 21.596 22.432ZM19.308 22.432Q19.308 20.688 18.348 19.704Q17.388 18.72 15.628 18.72H14.044V26.096H15.628Q17.388 26.096 18.348 25.136Q19.308 24.176 19.308 22.432Z"/></g><g aria-label="A"><path fill="#F59E0B" d="M30.552 25.872H26.104L25.368 28H23.016L27.032 16.816H29.64L33.656 28H31.288ZM29.944 24.08 28.328 19.408 26.712 24.08Z"/></g></g>
+</svg>

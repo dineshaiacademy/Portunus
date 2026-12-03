@@ -9,14 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Established the Portunus platform, Pratihar policy engine, and Chitragupta audit log as an endorsed product family under Dinesh AI Academy
+- Applied the approved tagline: “Portunus. The port for every agent. The key to every tool.”
+- Introduced academy-aligned navy and amber artwork, light/dark logo and hero variants, coordinated component icons, and a 1200 × 630 social preview
+- Added brand guidelines and reusable design tokens sourced from dineshaiacademy.com
+- Refined the README, documentation index, contributor guide, and component descriptions to distinguish current scaffolding from planned capabilities
+- Preserved the roadmap and deployment direction in dedicated documentation
+
 ### Added
 - Initial repository structure and project scaffolding
 - Brand identity: Portunus platform, Pratihar policy engine, Chitragupta audit log
 - Architecture decision records (ADRs)
 - GitHub Actions CI/CD workflows
 - Contributing guide, Security policy, Code of Conduct
-- Docker and Kubernetes deployment manifests
-- Helm chart skeleton
+- Docker Compose and environment configuration scaffolding
 
 ---
 
@@ -31,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docker Compose deployment
 - Dashboard MVP (React + TypeScript)
 - CLI tool (`portunus`)
-- Python and Node.js MCP runtime support
+- Python and Node.js MCP runtime support is planned for v0.3.0; see the [detailed roadmap](docs/roadmap.md)
 
 ---
 

@@ -1,23 +1,25 @@
 # Portunus Core
 
-The gateway and runtime manager component of the Portunus platform.
+**The gateway and runtime foundation of [Portunus](../../README.md).**
 
-## Responsibilities
+An open-source initiative by [Dinesh AI Academy](https://dineshaiacademy.com/).
 
-- MCP/SSE transport handling
-- Multi-tenant request routing
-- MCP server lifecycle management (spawn, health-check, restart)
-- REST API → MCP tool adapter
-- Rate limiting and quota enforcement
-- TLS termination
+> **Foundation / pre-release.** This package currently contains design documentation. The responsibilities below are planned; runnable components and installation instructions will follow implementation.
 
-## Development
+## Role in the platform
 
-```bash
-cd packages/portunus-core
-go run ./cmd/portunus --config ../../portunus.yaml --dev
-```
+Portunus is the platform for hosting, connecting, controlling, and deploying AI tools. Portunus Core is its gateway and runtime layer: it is designed to route requests and manage tools, with [Pratihar](../pratihar/README.md) deciding who can do what and [Chitragupta](../chitragupta/README.md) recording what happened.
 
-## Configuration
+## Planned responsibilities
 
-See root `portunus.yaml` and `.env.example`.
+- **Transport:** MCP/SSE request handling and TLS termination.
+- **Routing:** Tenant-aware request routing to registered tools.
+- **Runtime management:** MCP server startup, health checks, and restart handling.
+- **API adaptation:** REST API endpoints exposed as MCP tools.
+- **Usage controls:** Rate limiting and quota enforcement.
+
+## Design and configuration
+
+See the [platform architecture](../../docs/architecture/ADR-001-platform-overview.md) for the proposed system design and [environment template](../../.env.example) for configuration scaffolding. These describe the intended configuration; they do not establish a working runtime.
+
+[Platform overview](../../README.md) · [Brand guidelines](../../docs/brand/README.md)

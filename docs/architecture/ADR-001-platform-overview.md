@@ -4,30 +4,33 @@
 **Date:** 2026-12-03  
 **Deciders:** Dinesh AI Academy core team
 
----
-
 ## Context
 
-The emergence of the Model Context Protocol (MCP) creates a need for a production-grade platform to host, manage, and secure MCP servers and AI tool endpoints at scale — across multi-tenant environments with full auditability.
+Model Context Protocol (MCP) servers and AI tool endpoints need a consistent approach to hosting, connectivity, access control, and audit across multi-tenant environments.
+
+[Portunus](../../README.md) is the parent platform, an open-source initiative by [Dinesh AI Academy](https://dineshaiacademy.com/). Its brand family is **Portunus, with Pratihar policies and Chitragupta audit.**
+
+> This is an accepted architecture decision for a project at the foundation / pre-release stage. Acceptance records the intended design; it does not establish that the components or security properties have been implemented or validated.
 
 ## Decision
 
-Portunus is built as a **modular, three-tier platform**:
+Adopt a modular architecture with three components within the Portunus platform:
 
-1. **Portunus Core** — The gateway and runtime manager. Handles MCP/SSE connections, REST API adaptation, tool routing, tenant isolation, and health management.
+1. **[Portunus Core](../../packages/portunus-core/README.md)** — The gateway and runtime manager. Its planned responsibilities are MCP/SSE connections, REST API adaptation, tool routing, tenant isolation, and health management. It supports the platform's purpose: host, connect, control, and deploy anywhere.
 
-2. **Pratihar** — The policy engine. Enforces who can invoke which tool under what conditions. Implements RBAC, ABAC, and OPA-compatible policy evaluation.
+2. **[Pratihar](../../packages/pratihar/README.md)** — The policy engine: **who can do what**. It is designed to determine who may invoke a tool and under which conditions, with RBAC, ABAC, and OPA-compatible policy evaluation.
 
-3. **Chitragupta** — The audit log. Records every tool invocation, authentication event, and policy decision in an append-only, tamper-evident log.
+3. **[Chitragupta](../../packages/chitragupta/README.md)** — The audit log: **what happened**. It is designed to record tool invocations, authentication events, and policy decisions in an append-only log, with tamper-evident integrity checks planned.
 
 ## Rationale
 
-- **Separation of concerns** — Gateway, policy, and audit are independently scalable and replaceable
-- **Defence in depth** — Even if the gateway is compromised, Pratihar still enforces policy and Chitragupta still records everything
-- **Brand identity** — The three-part brand (Roman god + two Indian guardian figures) reflects global appeal with Indian roots, targeting both global open-source community and Indian government/enterprise market
+- **Separation of concerns:** Independent gateway, policy, and audit components allow each responsibility to evolve, scale, or be replaced without redefining the platform.
+- **Defence in depth:** Separate policy and audit responsibilities are intended to reduce dependence on the gateway as a single trust boundary. Resilience to gateway compromise is a design objective that requires threat modeling, implementation controls, and validation; separation alone does not guarantee enforcement or complete records.
+- **Brand identity:** Portunus leads as the global platform name. Pratihar and Chitragupta retain the family's Indian roots as component names. Dinesh AI Academy endorses the entire platform. See the [brand guidelines](../brand/README.md) for consistent naming and presentation.
 
 ## Consequences
 
-- Each component can be deployed standalone or as part of the full platform
-- Independent versioning and release cycles per component
-- Increased complexity vs. a monolith (accepted — necessary for enterprise trust)
+- Components are intended to support standalone deployment or deployment together as the full platform.
+- Independent versioning and release cycles are part of the design.
+- Component boundaries introduce integration and operational complexity compared with a monolith; this tradeoff is accepted to support clear responsibilities.
+- Interfaces, failure behavior, access controls, and audit delivery guarantees must be defined and tested during implementation.
