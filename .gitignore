@@ -1,0 +1,73 @@
+# ─── Secrets & Environment ──────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+*.p12
+
+# ─── Build Outputs ──────────────────────────────────────────
+dist/
+build/
+bin/
+out/
+target/
+
+# ─── Go ─────────────────────────────────────────────────────
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+go.work.sum
+
+# ─── Node.js ────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ─── Coverage ───────────────────────────────────────────────
+coverage/
+*.cover
+coverage.out
+lcov.info
+.nyc_output/
+
+# ─── IDE / Editor ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ─── Docker ─────────────────────────────────────────────────
+.dockerignore
+
+# ─── Local Data ─────────────────────────────────────────────
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Logs ───────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Terraform ──────────────────────────────────────────────
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+
+# ─── Generated ──────────────────────────────────────────────
+docs/api/generated/
+*.pb.go
+*_gen.go

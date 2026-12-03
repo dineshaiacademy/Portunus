@@ -1,0 +1,110 @@
+version: "3.9"
+
+# ============================================================
+# Portunus — Local Development Stack
+# Usage: docker compose up -d
+# Dashboard: http://localhost:3000
+# API:       http://localhost:8080
+# ============================================================
+
+name: portunus
+
+services:
+
+  # ── Portunus Core Gateway ──────────────────────────────────
+  core:
+    image: ghcr.io/dineshaiacademy/portunus:latest
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.core
+    container_name: portunus-core
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # API & MCP gateway
+      - "9090:9090"   # Metrics (Prometheus)
+    environment:
+      PORTUNUS_ENV: development
+      DATABASE_URL: postgres://portunus:portunus@postgres:5432/portunus?sslmode=disable
+      REDIS_URL: redis://redis:6379
+      PORTUNUS_SECRET: ${PORTUNUS_SECRET:-dev-secret-change-in-production}
+      PRATIHAR_MODE: rbac
+      CHITRAGUPTA_BACKEND: postgres
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./portunus.yaml:/etc/portunus/portunus.yaml:ro
+      - mcp-servers:/var/portunus/servers
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Dashboard (Web UI) ─────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: deploy/docker/Dockerfile.dashboard
+    container_name: portunus-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+    depends_on:
+      - core
+
+  # ── PostgreSQL ─────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: portunus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portunus
+      POSTGRES_PASSWORD: portunus
+      POSTGRES_DB: portunus
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portunus"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── Redis ──────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: portunus-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ── OpenTelemetry Collector ────────────────────────────────
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: portunus-otel
+    restart: unless-stopped
+    volumes:
+      - ./deploy/docker/otel-config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "4317:4317"   # gRPC
+      - "4318:4318"   # HTTP
+
+volumes:
+  postgres-data:
+  redis-data:
+  mcp-servers:
