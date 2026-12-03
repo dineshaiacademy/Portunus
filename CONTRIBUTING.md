@@ -1,174 +1,123 @@
 # Contributing to Portunus
 
-Thank you for your interest in contributing to **Portunus** — the universal MCP gateway and AI tool platform. We welcome contributions from developers, designers, writers, and anyone passionate about building the open infrastructure for the AI-native era.
+**Portunus, with Pratihar policies and Chitragupta audit.**
 
----
+An open-source initiative by [Dinesh AI Academy](https://dineshaiacademy.com/). We welcome contributions to the platform's architecture, documentation, visual identity, and future implementation.
 
-## Table of Contents
+> **Foundation / pre-release.** The repository currently contains documentation and scaffolding. Package implementations, application directories, and runnable development environments are not yet present. Build, deployment, and CI files describe intended workflows; they are not a working installation guide.
 
-- [Code of Conduct](#code-of-conduct)
-- [Getting Started](#getting-started)
-- [Development Setup](#development-setup)
-- [How to Contribute](#how-to-contribute)
-- [Pull Request Process](#pull-request-process)
-- [Commit Message Format](#commit-message-format)
-- [Testing](#testing)
-- [Documentation](#documentation)
+## Contents
+
+- [Code of conduct](#code-of-conduct)
+- [Getting started](#getting-started)
+- [Documentation and brand contributions](#documentation-and-brand-contributions)
+- [Reporting issues and proposing features](#reporting-issues-and-proposing-features)
+- [Pull request process](#pull-request-process)
+- [Commit messages](#commit-messages)
+- [Implementation and testing](#implementation-and-testing)
 - [Community](#community)
 
----
-
-## Code of Conduct
+## Code of conduct
 
 This project follows our [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you agree to uphold a welcoming and respectful environment for everyone.
 
----
+## Getting started
 
-## Getting Started
-
-1. **Star the repository** to show your support ⭐
-2. **Browse open issues** — look for `good first issue` or `help wanted` labels
-3. **Join our Discord** at [discord.gg/portunus](https://discord.gg/portunus) to introduce yourself
-4. **Read the architecture docs** in `docs/architecture/` to understand the system
-
----
-
-## Development Setup
-
-### Prerequisites
-
-| Tool | Version | Purpose |
-|------|---------|---------|
-| Node.js | 20+ | Dashboard, CLI |
-| Go | 1.22+ | Core gateway |
-| Docker | 24+ | Local deployment |
-| Make | 3.8+ | Build automation |
-| Git | 2.40+ | Version control |
-
-### Fork and Clone
+1. Read the [platform overview](README.md), [documentation index](docs/README.md), and [architecture decision](docs/architecture/ADR-001-platform-overview.md).
+2. Check [existing issues](https://github.com/dineshaiacademy/Portunus/issues) and the [roadmap](README.md#roadmap) before proposing work.
+3. Discuss the issue and have it assigned to you, or create an issue for your contribution.
+4. Fork the repository on GitHub and clone your fork. Documentation and SVG edits need Git, a text editor, and a browser; no application dependency installation is needed.
 
 ```bash
-# 1. Fork the repository on GitHub (click the Fork button)
-
-# 2. Clone your fork
-git clone https://github.com/YOUR_USERNAME/portunus.git
-cd portunus
-
-# 3. Add the upstream remote
-git remote add upstream https://github.com/dineshaiacademy/portunus.git
-
-# 4. Verify remotes
+# Replace YOUR_USERNAME with your GitHub username.
+git clone https://github.com/YOUR_USERNAME/Portunus.git
+cd Portunus
+git remote add upstream https://github.com/dineshaiacademy/Portunus.git
 git remote -v
 ```
 
-### Install Dependencies
+## Documentation and brand contributions
 
-```bash
-# Install all dependencies across the monorepo
-make install
+Start with the [brand guidelines](docs/brand/README.md). Keep Portunus as the platform, Pratihar as its policy engine, and Chitragupta as its audit log, with Dinesh AI Academy as the parent brand.
 
-# Or individually:
-cd packages/portunus-core && go mod download
-cd packages/pratihar && go mod download
-cd apps/dashboard && npm install
-cd apps/cli && npm install
-```
+Useful contributions include clarifying architecture, improving onboarding, correcting links, documenting design decisions, and refining accessible SVG artwork. Keep future capabilities clearly labeled as planned.
 
-### Start Local Development
+Before submitting:
 
-```bash
-# Start all services (gateway, dashboard, database)
-make dev
+- Preview edited Markdown and check heading hierarchy, tables, and code fences.
+- Check that relative links and image paths resolve from the file being edited.
+- Preview SVG changes at their intended size and at a narrow width; verify legibility and useful accessible titles and descriptions.
+- Use the approved product names, academy endorsement, and exact primary tagline: **Portunus. The port for every agent. The key to every tool.**
+- Link new documentation from the [documentation index](docs/README.md) and update [CHANGELOG.md](CHANGELOG.md) under `Unreleased`.
+- Include screenshots or rendered previews for visual changes and describe the checks performed in the pull request.
 
-# Start individual services
-make dev-core         # Core gateway only
-make dev-dashboard    # Dashboard only
+Documentation lives in this repository. A separate documentation website and documentation build server are not currently established here.
 
-# View logs
-make logs
-```
+## Reporting issues and proposing features
 
-The dashboard will be available at `http://localhost:3000`.
-The API gateway at `http://localhost:8080`.
+### Bug reports
 
----
+Search [existing issues](https://github.com/dineshaiacademy/Portunus/issues) first, then use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md). Include the affected file or environment, reproduction steps, expected behavior, and actual behavior. Redact secrets from logs and screenshots.
 
-## How to Contribute
+### Feature requests
 
-### 🐛 Reporting Bugs
+Check the [roadmap](README.md#roadmap), then use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md). Explain the problem, who needs the feature, and the proposed behavior. Discuss large changes in an issue before implementation.
 
-1. Search [existing issues](https://github.com/dineshaiacademy/portunus/issues) first
-2. Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.md)
-3. Include: environment details, reproduction steps, expected vs actual behaviour
-4. Attach logs if relevant (redact sensitive data)
+### Runtime adapters and architecture
 
-### 💡 Feature Requests
+New runtime adapters are part of the platform's planned implementation. Start with an issue describing the runtime lifecycle, transport, configuration, isolation, and failure handling. Use the [architecture documentation](docs/architecture/ADR-001-platform-overview.md) as the design reference; a runtime-adapter implementation guide has not yet been added.
 
-1. Check the [roadmap](README.md#️-roadmap) first
-2. Use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.md)
-3. Explain the use case clearly — *why* is this needed?
-4. Consider discussing in Discord before opening a large feature request
+## Pull request process
 
-### 📖 Documentation
+### Before submitting
 
-Documentation improvements are always welcome:
-- Fix typos, grammar, or outdated information
-- Add examples and tutorials
-- Translate docs to other languages (create `docs/i18n/` folders)
+- [ ] The issue is discussed and assigned to you, or you created it.
+- [ ] Code follows the project style guides; implementation changes must pass lint checks.
+- [ ] All tests pass, and new behavior is covered by tests.
+- [ ] Documentation is updated and accurately distinguishes implemented and planned behavior.
+- [ ] `CHANGELOG.md` is updated under `Unreleased`.
+- [ ] The pull request describes validation results and any checks that could not run.
 
-### 🔌 Adding MCP Runtime Adapters
-
-Adding support for a new programming language runtime is high-impact. See [docs/guides/adding-runtimes.md](docs/guides/adding-runtimes.md).
-
----
-
-## Pull Request Process
-
-### Before Submitting
-
-- [ ] The issue is discussed and assigned to you (or you created it)
-- [ ] Code follows the style guides (`make lint`)
-- [ ] All tests pass (`make test`)
-- [ ] New behaviour is covered by tests
-- [ ] Documentation is updated
-- [ ] `CHANGELOG.md` is updated under `Unreleased`
+The current `Makefile` and workflows include targets for components that are not yet implemented. Do not describe those targets as working or report unrun checks as passing. Missing scaffolding does not waive the review and CI requirements below.
 
 ### Submitting
 
 ```bash
-# 1. Sync with upstream
+# Sync a clean local checkout with upstream.
 git fetch upstream
 git checkout main
-git merge upstream/main
+git merge --ff-only upstream/main
 
-# 2. Create a feature branch
-git checkout -b feat/your-feature-name
+# Create a focused branch.
+git checkout -b docs/your-change
 
-# 3. Make your changes, commit (see format below)
-git add -p     # stage changes interactively
-git commit -m "feat(core): add WebSocket transport support"
+# Make your changes, then review and commit them.
+git diff --check
+git diff
+git add -p
+git commit -m "docs(brand): clarify the Portunus brand family"
 
-# 4. Push and open a PR
-git push origin feat/your-feature-name
+# Push your branch and open a pull request on GitHub.
+git push origin docs/your-change
 ```
 
-Then open a Pull Request on GitHub. Use the PR template and link the related issue.
+Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) and link the related issue.
 
-### PR Review Process
+### Review requirements
 
-1. Automated CI checks run (lint, test, build, security scan)
-2. At least **one maintainer** must approve
-3. For architectural changes: **two maintainers** must approve
-4. Maintainers may request changes — please respond within 7 days
-5. Once approved and CI passes, a maintainer will merge
+1. Automated CI checks run: lint, test, build, and security scan.
+2. At least **one maintainer** must approve.
+3. For architectural changes, **two maintainers** must approve.
+4. Maintainers may request changes; please respond within 7 days.
+5. Once approval is complete and **CI passes**, a maintainer will merge.
 
----
+Report failing or unavailable checks in the pull request so they can be resolved with maintainers before merge.
 
-## Commit Message Format
+## Commit messages
 
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
+Use [Conventional Commits](https://www.conventionalcommits.org/):
 
-```
+```text
 <type>(<scope>): <short description>
 
 [optional body]
@@ -176,94 +125,41 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 [optional footer(s)]
 ```
 
-### Types
-
-| Type | When to use |
-|------|-------------|
+| Type | Purpose |
+|------|---------|
 | `feat` | New feature |
 | `fix` | Bug fix |
-| `docs` | Documentation only |
-| `style` | Formatting, no logic change |
-| `refactor` | Code restructure, no feature/fix |
+| `docs` | Documentation |
+| `style` | Formatting without behavior changes |
+| `refactor` | Code restructuring |
 | `perf` | Performance improvement |
-| `test` | Adding or fixing tests |
-| `chore` | Build, CI, dependencies |
+| `test` | Tests |
+| `chore` | Build, CI, or dependencies |
 | `security` | Security fix |
 
-### Scopes
+Use a scope that identifies the affected area, such as `core`, `pratihar`, `chitragupta`, `docs`, `brand`, or `ci`. Future implementation scopes include `dashboard`, `cli`, `helm`, and `docker`.
 
-`core`, `pratihar`, `chitragupta`, `dashboard`, `cli`, `helm`, `docker`, `docs`, `ci`
-
-### Examples
-
-```
-feat(pratihar): add OPA policy bundle support
-fix(core): resolve memory leak in WebSocket handler
-docs(contributing): add Windows setup instructions
-security(chitragupta): enforce HMAC signature on audit writes
+```text
+docs(brand): document component naming
+docs(contributing): clarify the foundation-stage workflow
 ```
 
----
+## Implementation and testing
 
-## Testing
+Go is planned for the gateway and component services; Node.js and TypeScript are planned for application surfaces. Docker and Make are part of the deployment and automation scaffolding. Required versions and working install, development, and test commands should be documented alongside the first implementation.
 
-### Running Tests
+The intended validation workflow includes linting, unit tests, integration tests, end-to-end tests, and coverage reporting. These are implementation requirements, not a claim that runnable suites already exist:
 
-```bash
-# All tests
-make test
-
-# Unit tests only
-make test-unit
-
-# Integration tests (requires Docker)
-make test-integration
-
-# End-to-end tests
-make test-e2e
-
-# With coverage
-make test-coverage
-```
-
-### Writing Tests
-
-- Every new feature needs unit tests
-- Bug fixes must include a regression test
-- Integration tests live in `tests/integration/`
-- Aim for ≥80% code coverage on new code
-
----
-
-## Documentation
-
-Docs live in the `docs/` directory and are published to [docs.portunus.dev](https://docs.portunus.dev).
-
-```bash
-# Start the docs development server
-make docs-dev
-
-# Build docs
-make docs-build
-```
-
----
+- Every new feature needs unit tests.
+- Bug fixes must include a regression test.
+- Integration tests should live in `tests/integration/` when introduced.
+- Aim for at least 80% coverage on new code.
+- Document dependencies, supported environments, and exact commands for any new test suite.
 
 ## Community
 
-| Channel | Purpose |
-|---------|---------|
-| [GitHub Discussions](https://github.com/dineshaiacademy/portunus/discussions) | General questions, ideas |
-| [Discord](https://discord.gg/portunus) | Real-time chat |
-| [GitHub Issues](https://github.com/dineshaiacademy/portunus/issues) | Bug reports, features |
-| [Twitter/X](https://x.com/dineshaiacademy) | Announcements |
+Use [GitHub Issues](https://github.com/dineshaiacademy/Portunus/issues) for project questions, bug reports, and feature proposals. Visit [Dinesh AI Academy](https://dineshaiacademy.com/) for the academy's programs and contact information.
 
----
+Contributions are visible in the repository's commit and pull request history. Maintainers may highlight contributions in release notes as releases are prepared.
 
-## Recognition
-
-All contributors are recognized in our [CONTRIBUTORS.md](CONTRIBUTORS.md) and in release notes. Significant contributors may be invited to join the **Portunus Maintainers** team.
-
----
-
-*Thank you for helping build the open infrastructure of the AI-native era. 🚀*
+**Portunus. The port for every agent. The key to every tool.**

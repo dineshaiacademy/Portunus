@@ -1,0 +1,39 @@
+{
+  "brand": {
+    "steward": "Dinesh AI Academy",
+    "website": "https://dineshaiacademy.com/",
+    "platform": "Portunus",
+    "policyEngine": "Pratihar",
+    "auditLog": "Chitragupta",
+    "tagline": "Portunus. The port for every agent. The key to every tool.",
+    "familyLine": "Portunus, with Pratihar policies and Chitragupta audit.",
+    "endorsement": "An open-source initiative by Dinesh AI Academy."
+  },
+  "colors": {
+    "navyDeep": "#0A1730",
+    "navy": "#10233F",
+    "navySoft": "#1B3358",
+    "amberBright": "#FBBF24",
+    "amber": "#F59E0B",
+    "amberDark": "#B45309",
+    "white": "#FFFFFF",
+    "mist": "#F3F6FB",
+    "ink": "#1B2A41",
+    "muted": "#5B6B84"
+  },
+  "assetColors": {
+    "darkSecondary": "#B9C7DA",
+    "darkBorder": "#29405F",
+    "lightBorder": "#D4DEEB"
+  },
+  "typography": {
+    "heading": "Poppins",
+    "body": "Inter",
+    "code": "JetBrains Mono"
+  },
+  "source": {
+    "url": "https://dineshaiacademy.com/",
+    "observed": "2026-12-03",
+    "method": "Rendered website computed styles and navigation monogram; assetColors are complementary shades introduced for these assets."
+  }
+}

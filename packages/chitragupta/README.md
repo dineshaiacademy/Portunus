@@ -1,27 +1,34 @@
-# Chitragupta — The Audit Log
+# Chitragupta
 
-**Chitragupta** (Sanskrit: *the divine record-keeper*) is Portunus's immutable audit and observability system.
+**The audit log for [Portunus](../../README.md). What happened.**
 
-## Responsibilities
+An open-source initiative by [Dinesh AI Academy](https://dineshaiacademy.com/).
 
-- Append-only audit log for every tool call, auth event, and policy decision
-- Tamper-evident log chain (Merkle-tree based)
-- OpenTelemetry native integration (traces, metrics, logs)
-- Pluggable storage backends
-- Compliance report generation
+> **Foundation / pre-release.** This package currently contains design documentation. Audit storage, integrity checks, and observability integrations are planned capabilities; they are not implemented or certified by this documentation.
 
-## Backends
+## Role in the platform
+
+Chitragupta is the audit component within Portunus. It is designed to record activity from [Portunus Core](../portunus-core/README.md) and access decisions from [Pratihar](../pratihar/README.md), so operators can trace tool use, authentication events, and policy outcomes.
+
+## Planned responsibilities
+
+- Append-only records for tool calls, authentication events, and policy decisions.
+- A tamper-evident log chain using Merkle-tree techniques.
+- OpenTelemetry integration for traces, metrics, and logs.
+- Pluggable storage backends.
+- Audit exports to support evidence review and reporting.
+
+## Planned backends
 
 | Backend | Use Case |
 |---------|---------|
-| `postgres` | Default, development + production |
-| `clickhouse` | High-throughput, analytics |
-| `s3` | Long-term archival |
-| `stdout` | Development / debugging |
+| `postgres` | Initial persistent audit storage. |
+| `clickhouse` | Analytics and higher-volume querying. |
+| `s3` | Long-term archival. |
+| `stdout` | Development and debugging. |
 
-## Development
+## Development direction
 
-```bash
-cd packages/chitragupta
-go run ./cmd/chitragupta --config ../../portunus.yaml
-```
+The [platform roadmap](../../README.md#roadmap) begins with PostgreSQL audit storage, followed by integrity verification, observability, and additional backends. Retention and compliance requirements must be addressed by each implementation and deployment.
+
+[Platform overview](../../README.md) · [Brand guidelines](../../docs/brand/README.md)

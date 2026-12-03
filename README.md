@@ -1,460 +1,142 @@
 <div align="center">
 
-<img src="assets/portunus-logo.svg" alt="Portunus" width="420"/>
-
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/portunus-hero.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/portunus-hero-light.svg">
+  <img src="assets/portunus-hero.svg" alt="Portunus. The port for every agent. The key to every tool. An open-source initiative by Dinesh AI Academy, with Pratihar policies and Chitragupta audit." width="1280">
+</picture>
 
 # Portunus
 
-**The Universal MCP Gateway & AI Tool Platform**
+**The port for every agent. The key to every tool.**
 
-*Host any MCP server. Register any REST API. Deploy anywhere.*
+Universal MCP Gateway & AI Tool Platform
 
-<br/>
+**Portunus, with Pratihar policies and Chitragupta audit.**
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-7C3AED?style=for-the-badge&logo=apache)](LICENSE)
-[![GitHub Stars](https://img.shields.io/github/stars/dineshaiacademy/portunus?style=for-the-badge&logo=github&color=4F46E5)](https://github.com/dineshaiacademy/portunus/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/dineshaiacademy/portunus?style=for-the-badge&logo=github&color=C026D3)](https://github.com/dineshaiacademy/portunus/issues)
-[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord)](https://discord.gg/portunus)
-[![Documentation](https://img.shields.io/badge/Docs-portunus.dev-F59E0B?style=for-the-badge&logo=gitbook)](https://docs.portunus.dev)
+An open-source initiative by **[Dinesh AI Academy](https://dineshaiacademy.com/)**.
 
-<br/>
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-10233F?style=flat-square&labelColor=0A1730)](LICENSE)
+[![Project status: foundation](https://img.shields.io/badge/status-foundation-FBBF24?style=flat-square&labelColor=0A1730)](#project-status)
+[![Dinesh AI Academy](https://img.shields.io/badge/by-Dinesh_AI_Academy-10233F?style=flat-square&labelColor=0A1730)](https://dineshaiacademy.com/)
 
-> **Portunus** — Roman god of ports, gates, and passages.
-> *The guardian that opens the right doors to the right agents.*
-
-<br/>
-
-```
-Portunus   →  The Platform   (host, connect, control, deploy anywhere)
- ├─ Pratihar  →  Policy Engine  (who can do what, enforced at the gate)
- └─ Chitragupta  →  Audit Log  (what happened, when, by whom — forever)
-```
-
-<br/>
-
-**[Quickstart](#-quickstart) · [Architecture](#-architecture) · [Documentation](https://docs.portunus.dev) · [Contributing](#-contributing) · [Roadmap](#-roadmap)**
+[Overview](#overview) · [Brand family](#brand-family) · [Documentation](docs/README.md) · [Roadmap](#roadmap) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## ✨ What is Portunus?
+## Overview
 
-Portunus is an **open-source, production-grade platform** for hosting, managing, and securing [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers and AI tool endpoints — deployable anywhere from a developer laptop to a hyperscale cloud.
+Portunus is an open-source project for a universal [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) gateway and AI tool platform. The architecture brings together tool hosting and connectivity, **Pratihar policies**, and **Chitragupta audit**.
 
-It solves the core operational problem of the AI-native era: **how do you safely, reliably, and auditably expose tools and data to AI agents at scale?**
+The goal is a consistent way to expose tools to AI agents, decide who can use them, and record what happened, across local, on-premises, and cloud environments.
 
-### The Three Pillars
+**Host. Connect. Control. Deploy anywhere.**
 
-| Component | Sanskrit Meaning | Role |
-|-----------|-----------------|------|
-| 🏛️ **Portunus Core** | *The Port* | Gateway, routing, MCP hosting, REST→Tool adapter |
-| ⚖️ **Pratihar** | *The Gatekeeper* | Policy engine — RBAC, ABAC, OPA-compatible |
-| 📜 **Chitragupta** | *The Divine Record-Keeper* | Immutable audit log, observability, compliance |
+## Project status
 
----
+**Foundation / pre-release.** This repository currently contains component specifications, architecture records, project workflows, and configuration scaffolding. Runtime components are not implemented yet. Capabilities and deployment targets below describe the planned platform; see the [roadmap](docs/roadmap.md) for the intended sequence.
 
-## 🚀 Quickstart
+## Brand family
 
-### Docker (Fastest)
+One platform. Two named components. A shared identity with global ambition and Indian roots.
+
+| Identity | Responsibility | In plain language |
+|---|---|---|
+| **Portunus** | The platform | Host, connect, control, deploy anywhere. |
+| ↳ **[Pratihar](packages/pratihar/README.md)** | The policy engine | Who can do what. |
+| ↳ **[Chitragupta](packages/chitragupta/README.md)** | The audit log | What happened. |
+
+[**Portunus Core**](packages/portunus-core/README.md) is the planned gateway and runtime layer within the platform. **Dinesh AI Academy** is the parent brand and project steward.
+
+### Portunus · Host and connect
+
+The gateway is designed to bring MCP servers and REST API tools into one operating model: registration, routing, runtime management, health checks, and tenant-aware access.
+
+### Pratihar · Control access
+
+The policy engine is designed to evaluate who can invoke a tool and under what conditions. The roadmap begins with role-based access control and extends to attribute-based rules and Open Policy Agent integration.
+
+### Chitragupta · Record activity
+
+The audit log is designed to capture tool calls, authentication events, and policy decisions. The roadmap begins with append-only PostgreSQL storage, followed by integrity verification and observability integrations.
+
+## Architecture
+
+The intended request path connects the platform's three responsibilities:
+
+```mermaid
+flowchart TD
+    Agent["AI agent"] --> Gateway["Portunus gateway"]
+    Gateway --> Policy{"Pratihar policy decision"}
+    Policy -->|Allow| Tools["MCP server or REST tool"]
+    Policy -->|Deny| Denied["Access denied"]
+    Tools --> Result["Tool response"]
+    Gateway -. Authentication events .-> Audit["Chitragupta audit log"]
+    Policy -. Policy decisions .-> Audit
+    Tools -. Tool activity .-> Audit
+```
+
+This diagram describes the target architecture. Read [ADR-001](docs/architecture/ADR-001-platform-overview.md) for the design decision and [component specifications](docs/README.md#component-specifications) for each component's scope.
+
+## Explore the project
 
 ```bash
-# Pull and run Portunus
-docker run -d \
-  -p 8080:8080 \
-  -p 9090:9090 \
-  -e PORTUNUS_SECRET=your-secret-key \
-  --name portunus \
-  ghcr.io/dineshaiacademy/portunus:latest
-
-# Check health
-curl http://localhost:8080/health
+git clone https://github.com/dineshaiacademy/Portunus.git
+cd Portunus
 ```
 
-### Docker Compose (Recommended)
+Start with the [documentation index](docs/README.md), review the [architecture](docs/architecture/ADR-001-platform-overview.md), and choose a component to help build. The repository is ready for design, documentation, and implementation contributions; a runnable quickstart will follow the first working release.
 
-```bash
-git clone https://github.com/dineshaiacademy/portunus.git
-cd portunus
-cp .env.example .env
-docker compose up -d
-```
+| Resource | What you will find |
+|---|---|
+| [Architecture](docs/architecture/ADR-001-platform-overview.md) | Gateway, policy, and audit boundaries. |
+| [Portunus Core](packages/portunus-core/README.md) | Gateway and runtime responsibilities. |
+| [Pratihar](packages/pratihar/README.md) | Policy modes and access decisions. |
+| [Chitragupta](packages/chitragupta/README.md) | Audit events, storage, and integrity plans. |
+| [Deployment direction](docs/deployment.md) | Planned targets and illustrative configuration. |
+| [Brand guidelines](docs/brand/README.md) | Approved names, messaging, artwork, colors, and typography. |
+| [Contributing](CONTRIBUTING.md) | How to propose and review a change. |
 
-Open **http://localhost:8080** to access the Portunus dashboard.
+## Roadmap
 
-### Kubernetes / Helm
+The roadmap follows the original project milestones. Dates are planning targets; completion is tracked by implementation and validation.
 
-```bash
-helm repo add portunus https://charts.portunus.dev
-helm repo update
-helm install portunus portunus/portunus \
-  --namespace portunus-system \
-  --create-namespace \
-  --values values.yaml
-```
+| Milestone | Target | Planned focus |
+|---|---|---|
+| **v0.1 · Foundation** | Q1 2027 | MCP/SSE gateway, API keys, basic Pratihar RBAC, PostgreSQL audit, dashboard, and Docker Compose. |
+| **v0.2 · Policy and security** | Q2 2027 | ABAC/OPA, identity providers, mutual TLS, secrets, rate limits, and quotas. |
+| **v0.3 · Connectivity** | Q3 2027 | REST adaptation, language runtimes, hot reload, gRPC, and Kubernetes tooling. |
+| **v0.4 · Observability** | Q4 2027 | Audit integrity, OpenTelemetry, additional backends, and reporting. |
+| **v1.0 · Production readiness** | 2028 | Operational hardening, managed hosting, enterprise support, and integration validation. |
 
-### Binary (Linux / macOS / Windows)
+See the [detailed roadmap](docs/roadmap.md) for planned capabilities and deployment ambitions.
 
-```bash
-# macOS (Homebrew)
-brew install dineshaiacademy/tap/portunus
+## Contribute
 
-# Linux
-curl -sSL https://install.portunus.dev | sh
+Help shape Portunus through architecture, implementation, documentation, design, and practical use cases. Read the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md), then [open an issue](https://github.com/dineshaiacademy/Portunus/issues) to discuss your proposal.
 
-# Windows (winget)
-winget install DineshAIAcademy.Portunus
-```
+For security concerns, follow the private reporting instructions in [SECURITY.md](SECURITY.md).
 
----
+## License
 
-## 🌟 Key Features
+Portunus is licensed under the [Apache License 2.0](LICENSE).
 
-### 🔌 Universal MCP Hosting
-- **Any language** — Python, Node.js, Go, Rust, Java, .NET, Ruby — if it speaks MCP, Portunus hosts it
-- **Instant deployment** — Git push, Docker image, or inline function registration
-- **Hot reload** — Update tools without downtime
-
-### 🔄 REST API → AI Tool Adapter
-- Register any REST API (OpenAPI 3.x, Swagger 2.x, or manual) and expose it as an MCP tool
-- Automatic schema inference and tool description generation
-- Request/response transformation with JSONata, JQ, or WASM filters
-
-### 🏢 Multi-Tenant Architecture
-- **Organisations → Projects → Namespaces** hierarchy
-- Full tenant isolation at the network, data, and runtime level
-- Shared clusters or dedicated runtime pools per tenant
-
-### ⚖️ Pratihar — Policy Engine
-- Attribute-based access control (ABAC) with an OPA-compatible policy language
-- Role-based access control (RBAC) with fine-grained permission scopes
-- Tool-level, namespace-level, and organisation-level policies
-- Real-time policy evaluation with sub-millisecond latency
-- Policy-as-code — store policies in Git, audit changes like code
-
-### 📜 Chitragupta — Audit & Observability
-- **Immutable audit log** — every tool call, auth event, policy decision recorded
-- Tamper-evident log chain (Merkle-tree based)
-- OpenTelemetry native — traces, metrics, logs out of the box
-- Pluggable backends — PostgreSQL, ClickHouse, S3, BigQuery, Elasticsearch
-- Compliance exports — SOC 2, ISO 27001, GDPR-ready report formats
-
-### 🔐 Security-First Design
-- **Zero-trust networking** — mutual TLS between all components
-- OAuth 2.1 / OIDC / SAML 2.0 / API key authentication
-- Secrets management — Vault, AWS Secrets Manager, GCP Secret Manager, Azure Key Vault
-- Input validation and sandboxed tool execution
-- CVE-tracked dependencies with automated SBOM generation
-
-### 🌍 Deploy Anywhere
-| Environment | Support |
-|-------------|---------|
-| 💻 Developer laptop | ✅ Single binary, SQLite mode |
-| 🏢 On-premises server | ✅ Docker Compose / bare metal |
-| ☁️ AWS | ✅ EKS, ECS, Lambda (serverless mode) |
-| ☁️ GCP | ✅ GKE, Cloud Run |
-| ☁️ Azure | ✅ AKS, Container Apps |
-| ☸️ Any Kubernetes | ✅ Helm chart + Operator |
-| 🇮🇳 NIC Cloud / MeitY | ✅ Air-gapped, on-prem ready |
-
----
-
-## 🏗️ Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    PORTUNUS PLATFORM                         │
-│                                                             │
-│  ┌─────────────┐    ┌──────────────┐    ┌───────────────┐  │
-│  │   AI Agent  │    │  Developer   │    │  Admin / Ops  │  │
-│  │  (Claude,   │    │  (SDK / CLI) │    │  (Dashboard)  │  │
-│  │  GPT, etc.) │    │              │    │               │  │
-│  └──────┬──────┘    └──────┬───────┘    └───────┬───────┘  │
-│         │                  │                    │           │
-│  ───────┴──────────────────┴────────────────────┴────────   │
-│                     API Gateway Layer                        │
-│         MCP/SSE    REST/JSON    gRPC    WebSocket            │
-│  ───────────────────────────────────────────────────────    │
-│                                                              │
-│  ┌─────────────────────────────────────────────────────┐    │
-│  │               PORTUNUS CORE                         │    │
-│  │  ┌──────────┐  ┌──────────┐  ┌────────────────┐    │    │
-│  │  │  Router  │  │  Tool    │  │  REST → MCP    │    │    │
-│  │  │  Engine  │  │  Registry│  │  Adapter       │    │    │
-│  │  └──────────┘  └──────────┘  └────────────────┘    │    │
-│  │  ┌──────────┐  ┌──────────┐  ┌────────────────┐    │    │
-│  │  │  Runtime │  │  Health  │  │  Multi-Tenant  │    │    │
-│  │  │  Manager │  │  Monitor │  │  Isolation     │    │    │
-│  │  └──────────┘  └──────────┘  └────────────────┘    │    │
-│  └───────────────────────┬─────────────────────────────┘    │
-│                          │                                   │
-│          ┌───────────────┼───────────────┐                  │
-│          ▼               ▼               ▼                  │
-│  ┌───────────────┐ ┌──────────┐ ┌───────────────┐          │
-│  │   PRATIHAR    │ │  State   │ │  CHITRAGUPTA  │          │
-│  │  Policy Engine│ │  Store   │ │   Audit Log   │          │
-│  │  RBAC / ABAC  │ │ (Postgres│ │  Immutable    │          │
-│  │  OPA-compat.  │ │ / SQLite)│ │  Merkle Chain │          │
-│  └───────────────┘ └──────────┘ └───────────────┘          │
-│                                                              │
-│  ┌─────────────────────────────────────────────────────┐    │
-│  │            HOSTED MCP SERVERS / TOOLS               │    │
-│  │   Python │ Node.js │ Go │ Rust │ Java │ .NET │ ...  │    │
-│  └─────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### Data Flow: Tool Call
-
-```
-Agent → [1] Auth & Rate-Limit → [2] Pratihar (Policy Check)
-      → [3] Tool Router → [4] MCP Server / REST Adapter
-      → [5] Response → [6] Chitragupta (Audit Write)
-      → Agent
-```
-
----
-
-## 📦 Repository Structure
-
-```
-portunus/
-├── packages/
-│   ├── portunus-core/      # Gateway, router, runtime manager
-│   ├── pratihar/           # Policy engine (RBAC/ABAC/OPA)
-│   └── chitragupta/        # Audit log & observability
-├── apps/
-│   ├── dashboard/          # Web UI (React + TypeScript)
-│   ├── cli/                # portunus CLI tool
-│   └── api-server/         # Main API server
-├── deploy/
-│   ├── docker/             # Dockerfiles
-│   ├── kubernetes/         # Raw K8s manifests
-│   └── helm/               # Helm chart
-├── docs/
-│   ├── architecture/       # Architecture decision records (ADRs)
-│   ├── guides/             # How-to guides
-│   └── api/                # API reference
-├── examples/
-│   ├── python-mcp-server/
-│   ├── nodejs-mcp-server/
-│   ├── rest-api-adapter/
-│   └── multi-tenant-demo/
-├── .github/
-│   ├── workflows/          # CI/CD pipelines
-│   └── ISSUE_TEMPLATE/     # Issue templates
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-└── LICENSE                 # Apache 2.0
-```
-
----
-
-## 🎯 Use Cases
-
-### 1. Enterprise AI Tool Hub
-Centralise all internal tools and APIs into a single, governed gateway that all AI agents in your organisation can safely access.
-
-### 2. SaaS AI Platform
-Build a multi-tenant platform where your customers can plug in their own tools, with Portunus handling auth, policy, and billing hooks.
-
-### 3. Government & Regulated Industries
-Air-gapped, on-premises deployment with Chitragupta's tamper-evident audit log for CERT-In, DPDPA, GDPR, SOC 2, and ISO 27001 compliance.
-
-### 4. Developer Productivity
-Local-first mode — run Portunus on your laptop as a personal tool router during development, then promote the same config to production.
-
-### 5. AI Agent Orchestration
-Use Portunus as the tool-layer backbone for multi-agent systems (LangGraph, CrewAI, AutoGen, Claude, etc.) with centralized observability.
-
----
-
-## 🔧 Configuration Example
-
-```yaml
-# portunus.yaml
-server:
-  host: "0.0.0.0"
-  port: 8080
-  tls:
-    enabled: true
-    cert: /etc/portunus/tls.crt
-    key: /etc/portunus/tls.key
-
-auth:
-  providers:
-    - type: oidc
-      issuer: https://accounts.google.com
-      client_id: "${GOOGLE_CLIENT_ID}"
-    - type: api_key
-      header: "X-API-Key"
-
-pratihar:
-  mode: rbac          # rbac | abac | opa
-  default_policy: deny
-  policies_dir: ./policies/
-
-chitragupta:
-  backend: postgres   # postgres | clickhouse | s3 | stdout
-  dsn: "${DATABASE_URL}"
-  retention_days: 365
-  tamper_evident: true
-
-tenants:
-  - name: acme-corp
-    plan: enterprise
-    namespaces:
-      - name: production
-        isolation: strict
-
-mcp_servers:
-  - name: weather-tool
-    runtime: python
-    path: ./servers/weather
-    replicas: 2
-    env:
-      OPENWEATHER_KEY: "${OPENWEATHER_KEY}"
-
-rest_adapters:
-  - name: crm-api
-    base_url: https://api.salesforce.com
-    openapi: https://api.salesforce.com/openapi.json
-    auth:
-      type: oauth2
-      token_url: "${SF_TOKEN_URL}"
-```
-
----
-
-## 🛣️ Roadmap
-
-### v0.1.0 — Foundation _(Q1 2027)_
-- [x] Repository & project structure
-- [ ] Core gateway with MCP/SSE support
-- [ ] Multi-tenant data model (org → project → namespace)
-- [ ] API key authentication
-- [ ] Pratihar: basic RBAC
-- [ ] Chitragupta: append-only audit log (PostgreSQL)
-- [ ] Docker Compose deployment
-- [ ] Dashboard MVP
-
-### v0.2.0 — Policy & Security _(Q2 2027)_
-- [ ] Pratihar: ABAC with OPA integration
-- [ ] OAuth 2.1 / OIDC / SAML 2.0
-- [ ] Mutual TLS between components
-- [ ] Secrets manager integration (Vault, AWS, GCP)
-- [ ] Rate limiting & quota management
-
-### v0.3.0 — REST Adapter & Languages _(Q3 2027)_
-- [ ] REST API → MCP tool adapter (OpenAPI 3.x)
-- [ ] Python, Node.js, Go runtime support
-- [ ] Hot-reload tool deployment
-- [ ] gRPC transport support
-- [ ] Kubernetes Operator + Helm chart
-
-### v0.4.0 — Observability & Compliance _(Q4 2027)_
-- [ ] Chitragupta: Merkle-tree tamper-evident chain
-- [ ] OpenTelemetry native integration
-- [ ] Compliance report generation (SOC 2, GDPR)
-- [ ] ClickHouse & S3 audit backends
-- [ ] Real-time monitoring dashboard
-
-### v1.0.0 — Production Ready _(2028)_
-- [ ] Portunus Cloud (hosted SaaS)
-- [ ] Enterprise support tier
-- [ ] Certified integrations marketplace
-- [ ] Government-ready air-gapped bundle
-
----
-
-## 💼 Business Model
-
-Portunus is **open-source forever** (Apache 2.0) with a commercial layer:
-
-| Tier | Target | Pricing |
-|------|--------|---------|
-| **Community** | Individuals, startups | Free forever |
-| **Pro** | Growing teams | Per-seat SaaS |
-| **Enterprise** | Large orgs, regulated industries | Contract |
-| **Government** | Public sector, NIC, MeitY | Air-gapped license |
-
-Commercial features include: SSO, priority support, compliance packs, SLA guarantees, managed cloud hosting.
-
----
-
-## 🤝 Contributing
-
-We welcome contributions of all kinds — code, docs, bug reports, design, and ideas.
-
-```bash
-# Fork and clone
-git clone https://github.com/YOUR_USERNAME/portunus.git
-cd portunus
-
-# Install dependencies (requires Node.js 20+, Go 1.22+)
-make install
-
-# Run tests
-make test
-
-# Start local development
-make dev
-```
-
-Please read our **[Contributing Guide](CONTRIBUTING.md)** and **[Code of Conduct](CODE_OF_CONDUCT.md)** before submitting your first PR.
-
-### Ways to Contribute
-- 🐛 [Report bugs](https://github.com/dineshaiacademy/portunus/issues/new?template=bug_report.md)
-- 💡 [Request features](https://github.com/dineshaiacademy/portunus/issues/new?template=feature_request.md)
-- 📖 [Improve documentation](docs/)
-- 🔌 [Add a new MCP runtime adapter](docs/guides/adding-runtimes.md)
-- 🌐 [Translate to your language](docs/guides/i18n.md)
-
----
-
-## 🛡️ Security
-
-Security is our highest priority. If you discover a vulnerability, please **do not open a public issue**. See our **[Security Policy](SECURITY.md)** for responsible disclosure instructions.
-
----
-
-## 📄 License
-
-Portunus is licensed under the **[Apache License 2.0](LICENSE)**.
-
-```
-Copyright 2026 Dinesh AI Academy
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-```
-
----
-
-## 🙏 Acknowledgements
-
-Built with ❤️ by [Dinesh AI Academy](https://dineshaiacademy.com) and the open-source community.
-
-**Portunus** draws its name from the Roman god of ports and passages — the guardian who holds the key to every gate. The sub-brands honour India's guardian traditions: **Pratihar** (the gatekeeper) and **Chitragupta** (the divine record-keeper).
+Copyright 2026 Dinesh AI Academy. Existing license and attribution terms apply.
 
 ---
 
 <div align="center">
 
-**[Website](https://dineshaiacademy.com) · [Documentation](https://docs.portunus.dev) · [Discord](https://discord.gg/portunus) · [Twitter/X](https://x.com/dineshaiacademy)**
+<img src="assets/dinesh-ai-academy-mark.svg" alt="Dinesh AI Academy" width="48">
 
-<br/>
+**An open-source initiative by [Dinesh AI Academy](https://dineshaiacademy.com/).**
 
-Made with ❤️ in India 🇮🇳 · Open to the World 🌍
+Skills Today. Lead Tomorrow.
 
-<img src="assets/portunus-icon.svg" width="48" alt="Portunus"/>
+**Portunus. The port for every agent. The key to every tool.**
 
-*The port for every agent. The key to every tool.*
+[Academy](https://dineshaiacademy.com/) · [Documentation](docs/README.md) · [Brand assets](docs/brand/README.md#asset-library) · [Contribute](CONTRIBUTING.md)
 
 </div>
